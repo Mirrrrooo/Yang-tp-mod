@@ -1,0 +1,38 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+
+# local editor and agent settings
+.vscode/
+.agents/
+decompiled/
+debug.log
+
+# downloaded Forge MDK and template documentation
+forge-*-mdk.zip
+changelog.txt
+CREDITS.txt
+README.txt
+LICENSE.txt
+
+# Files from Forge MDK
+forge*changelog.txt
