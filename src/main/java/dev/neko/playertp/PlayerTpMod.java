@@ -69,6 +69,7 @@ public final class PlayerTpMod {
                 target.getYRot(),
                 target.getXRot()
         );
+        HomeCommands.syncExperience(player);
 
         source.sendSuccess(
                 () -> Component.translatable("commands.teleport.success.entity.single", player.getDisplayName(), target.getDisplayName()),
