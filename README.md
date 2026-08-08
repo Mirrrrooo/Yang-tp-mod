@@ -9,7 +9,7 @@
 - Minecraft：`1.20.1`
 - Forge：`47.4.10`（官方 Recommended）
 - Java：`17`
-- Mod 版本：`1.0.0`
+- Mod 版本：`1.0.1`
 - Mod ID：`player_tp`
 
 ## 功能
@@ -61,13 +61,13 @@
 ### 单机或局域网世界
 
 1. 安装 Minecraft `1.20.1` 和 Forge `47.4.10`。
-2. 将 `Yangのtp-1.0.0.jar` 放入游戏实例的 `mods` 文件夹。
+2. 将 `Yangのtp-1.0.1.jar` 放入游戏实例的 `mods` 文件夹。
 3. 启动游戏并进入世界。
 
 ### 专用服务器
 
 1. 确保服务端使用 Minecraft `1.20.1`、Forge `47.4.10` 和 Java 17。
-2. 将 `Yangのtp-1.0.0.jar` 放入服务端的 `mods` 文件夹。
+2. 将 `Yangのtp-1.0.1.jar` 放入服务端的 `mods` 文件夹。
 3. 重启服务器。
 
 客户端通常不需要安装本 Mod。若某个 Home 使用其他 Mod 的物品作为图标，客户端也必须安装提供该物品的 Mod，否则该玩家本身就无法正常加入对应整合包服务器。
@@ -106,7 +106,7 @@ chmod +x gradlew
 构建成功后的 JAR 位于：
 
 ```text
-build/libs/Yangのtp-1.0.0.jar
+build/libs/Yangのtp-1.0.1.jar
 ```
 
 ## 注意事项
