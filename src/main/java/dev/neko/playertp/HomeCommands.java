@@ -6,12 +6,12 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetExperiencePacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -26,8 +26,8 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -182,9 +182,9 @@ final class HomeCommands {
         for (int index = 0; index < homeNames.size(); index++) {
             HomePosition home = homes.get(homeNames.get(index));
             ResourceLocation iconId = ResourceLocation.tryParse(home.icon());
-            ItemStack icon = iconId == null || !BuiltInRegistries.ITEM.containsKey(iconId)
+            ItemStack icon = iconId == null || !ForgeRegistries.ITEMS.containsKey(iconId)
                     ? new ItemStack(Items.COMPASS)
-                    : new ItemStack(BuiltInRegistries.ITEM.get(iconId));
+                    : new ItemStack(ForgeRegistries.ITEMS.getValue(iconId));
             if (icon.isEmpty()) {
                 icon = new ItemStack(Items.COMPASS);
             }
@@ -214,9 +214,9 @@ final class HomeCommands {
         container.setItem(11, instruction);
 
         ResourceLocation iconId = ResourceLocation.tryParse(home.icon());
-        ItemStack currentIcon = iconId == null || !BuiltInRegistries.ITEM.containsKey(iconId)
+        ItemStack currentIcon = iconId == null || !ForgeRegistries.ITEMS.containsKey(iconId)
                 ? new ItemStack(Items.COMPASS)
-                : new ItemStack(BuiltInRegistries.ITEM.get(iconId));
+                : new ItemStack(ForgeRegistries.ITEMS.getValue(iconId));
         if (currentIcon.isEmpty()) {
             currentIcon = new ItemStack(Items.COMPASS);
         }
@@ -258,7 +258,13 @@ final class HomeCommands {
             return false;
         }
 
-        String icon = BuiltInRegistries.ITEM.getKey(selectedItem.getItem()).toString();
+        ResourceLocation iconId = ForgeRegistries.ITEMS.getKey(selectedItem.getItem());
+        if (iconId == null) {
+            player.sendSystemMessage(text("\u65e0\u6cd5\u8bc6\u522b\u8fd9\u4e2a\u7269\u54c1\u7684\u6ce8\u518c\u540d"));
+            return false;
+        }
+
+        String icon = iconId.toString();
         homes.put(name, new HomePosition(
                 home.dimension(), home.x(), home.y(), home.z(), home.yaw(), home.pitch(), icon
         ));
@@ -307,6 +313,15 @@ final class HomeCommands {
 
     private static void teleport(ServerPlayer player, ServerLevel level, HomePosition position) {
         player.teleportTo(level, position.x(), position.y(), position.z(), position.yaw(), position.pitch());
+        syncExperience(player);
+    }
+
+    static void syncExperience(ServerPlayer player) {
+        player.connection.send(new ClientboundSetExperiencePacket(
+                player.experienceProgress,
+                player.totalExperience,
+                player.experienceLevel
+        ));
     }
 
     private static HomeSavedData data(MinecraftServer server) {
