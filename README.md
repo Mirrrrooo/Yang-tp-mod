@@ -117,4 +117,12 @@ build/libs/Yangのtp-1.0.1.jar
 
 ## 许可证
 
-All Rights Reserved。
+All Rights Reserved（保留所有权利）。
+
+### 中文说明
+
+允许在免费的 Minecraft 整合包和服务器中使用本模组，并允许将未经修改的官方 JAR 作为免费整合包的一部分进行分发。禁止修改后重新发布、单独转载、出售本模组，或将本模组用于任何形式的付费下载。其他用途请事先取得作者的明确许可。
+
+### English
+
+This mod may be used in free Minecraft modpacks and on free Minecraft servers. The unmodified official JAR may be distributed only as part of a free modpack. You may not redistribute modified versions, re-upload this mod as a standalone download, sell it, or include it in any form of paid download. Explicit permission from the author is required for any other use.
